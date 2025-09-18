@@ -1,0 +1,25 @@
+ALGORITHM distinct-sum
+
+Input: set1[n], set2[m]
+Output: sum
+
+Begin
+   sum ← 0
+   
+   // Check elements from set1
+   For i ← 0 to n-1 do
+       If set1[i] is NOT in set2 then
+           sum ← sum + set1[i]
+       EndIf
+   EndFor
+
+   // Check elements from set2
+   For j ← 0 to m-1 do
+       If set2[j] is NOT in set1 then
+           sum ← sum + set2[j]
+       EndIf
+   EndFor
+
+   Print(sum)
+End
+

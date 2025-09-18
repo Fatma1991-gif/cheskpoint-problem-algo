@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Distinct Sum Algorithm</title>
+</head>
+<body>
+  <h1>Distinct Sum Algorithm</h1>
+
+  <label for="set1">Entrer les éléments de Set1 (séparés par des virgules) :</label><br>
+  <input type="text" id="set1" placeholder="ex: 1,2,3,4"><br><br>
+
+  <label for="set2">Entrer les éléments de Set2 (séparés par des virgules) :</label><br>
+  <input type="text" id="set2" placeholder="ex: 3,4,5,6"><br><br>
+
+  <button onclick="calculateDistinctSum()">Calculer la somme</button>
+
+  <h2>Résultat : <span id="result"></span></h2>
+
+  <script>
+    function distinctSum(set1, set2) {
+        let sum = 0;
+
+        // Vérifier les éléments de set1 qui ne sont pas dans set2
+        for (let i = 0; i < set1.length; i++) {
+            if (!set2.includes(set1[i])) {
+                sum += set1[i];
+            }
+        }
+
+        // Vérifier les éléments de set2 qui ne sont pas dans set1
+        for (let j = 0; j < set2.length; j++) {
+            if (!set1.includes(set2[j])) {
+                sum += set2[j];
+            }
+        }
+
+        return sum;
+    }
+
+    function calculateDistinctSum() {
+        // Récupérer les valeurs des inputs et les transformer en tableaux de nombres
+        let set1 = document.getElementById("set1").value.split(",").map(Number);
+        let set2 = document.getElementById("set2").value.split(",").map(Number);
+
+        let result = distinctSum(set1, set2);
+
+        // Afficher le résultat dans la page
+        document.getElementById("result").textContent = result;
+    }
+  </script>
+</body>
+</html>
